@@ -1,0 +1,41 @@
+
+- [Requirements](#requirements)
+- [Steps](#steps)
+- [Resources](#resources)
+
+------------------------------
+
+# Lab 004: Linux User Without Home
+
+## Requirements
+
+The system admins team of xFusionCorp Industries has set up a new tool on all app servers, as they have a requirement to create a service user account that will be used by that tool.
+
+Create a user named ravi in App Server 1 without a home directory.
+
+------------------------------
+
+## Steps
+
+
+Login to the app server and switch to root. For the server credentials, check out the [Project Nautilus documentation.](https://kodekloudhub.github.io/kodekloud-engineer/docs/projects/nautilus)
+
+
+```bash
+sshpass -p  '*****' ssh -o StrictHostKeyChecking=no tony@172.16.238.10
+sudo su -
+*****
+```
+```bash
+[root@stapp01 ~]# useradd -M ravi
+[root@stapp01 ~]# grep ravi /etc/passwd
+ravi:x:1001:1001::/home/ravi:/bin/bash
+[root@stapp01 ~]# 
+[root@stapp01 ~]# su - ravi
+su: warning: cannot change directory to /home/ravi: No such file or directory 
+```
+
+
+------------------------------
+
+## Resources
