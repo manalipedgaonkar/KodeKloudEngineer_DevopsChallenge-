@@ -29,7 +29,7 @@ sudo su -
 Create the user based on the requirements.
 
 ```bash
-useradd -u 1714 -d /var/www/james
+useradd -u 1714 -d /var/www/james james
 ```
 
 Verify.
