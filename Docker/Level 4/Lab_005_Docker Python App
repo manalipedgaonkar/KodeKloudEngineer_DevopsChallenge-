@@ -1,0 +1,50 @@
+## 4.5 Docker Python App
+
+A python app needed to be Dockerized, and then it needs to be deployed on `App Server 3`. We have already copied a `requirements.txt` file (having the app dependencies) under `/python_app/src/` directory on `App Server 3`. Further complete this task as per details mentioned below:
+
+1. Create a `Dockerfile` under `/python_app` directory:
+  - Use any `python` image as the base image.
+  - Install the dependencies using `requirements.txt` file.
+  - Expose the port `3001`.
+  - Run the `server.py` script using `CMD`.
+2. Build an image named `nautilus/python-app` using this Dockerfile.
+3. Once image is built, create a container named `pythonapp_nautilus`:
+  - Map port `8085` of the container to the host port `8097`.
+4. Once deployed, you can test the app using curl command on App Server 3:
+`curl http://localhost:8097/`
+
+---
+
+Switch to root, change directory to /python_app/ and create Dockerfile:
+```bash
+$ sudo su -
+$ cd /python_app/
+$ cat > Dockerfile
+FROM python:3.9-slim
+WORKDIR /app
+COPY src/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/ .
+EXPOSE 3001
+CMD ["python", "server.py"]
+```
+
+Build the image from Dockerfile and verify:
+```bash
+$ docker build -t nautilus/python-app .
+$ docker images
+REPOSITORY            TAG                 IMAGE ID            CREATED              SIZE
+nautilus/python-app   latest              bdebde086d3e        About a minute ago   63.9MB
+python                3.13.0a2-alpine     3cde44c24114        8 days ago           47.3MB
+```
+
+Run the container and verify:
+```bash
+$ docker run -d -p 8097:3001 --name pythonapp_nautilus nautilus/python-app
+$ docker ps 
+CONTAINER ID        IMAGE                 COMMAND              CREATED              STATUS              PORTS                    NAMES
+da1b693a3dc4        nautilus/python-app   "python server.py"   About a minute ago   Up 58 seconds       0.0.0.0:8097->3001/tcp   pythonapp_nautilus
+$ curl http://localhost:8097/
+Welcome to xFusionCorp Industries!
+```
+✅
