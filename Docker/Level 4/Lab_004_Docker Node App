@@ -1,0 +1,48 @@
+There is a requirement to Dockerize a Node app and to deploy the same on `App Server 1`. Under `/node_app` directory on `App Server 1`, we have already placed a `package.json` file that describes the app dependencies and `server.js` file that defines a web app framework.
+
+1. Create a `Dockerfile` (name is case sensitive) under `/node_app` directory:
+  - Use any `node` image as the base image.
+  - Install the dependencies using `package.json` file.
+  - Use `server.js` in the `CMD`.
+  - Expose port `3001`.
+2. The build image should be named as `nautilus/node-web-app`.
+3. Now run a container named `nodeapp_nautilus` using this image.
+  - Map the container port `3001` with the host port `8099`.
+
+Once deployed, you can test the app using a `curl` command on `App Server 1`:
+`curl http://localhost:8099`
+
+---
+
+Switch to root, change directory to /node_app/ and create Dockerfile:
+```bash
+$ sudo su -
+$ cd /node_app/
+$ cat > Dockerfile
+FROM node:21-alpine
+WORKDIR /app
+EXPOSE 3001
+COPY package.json .
+RUN npm install
+COPY . .
+CMD [ "node", "server.js" ]
+```
+
+Build the image from Dockerfile and verify:
+```bash
+$ docker build -t nautilus/node-web-app .
+$ docker images
+REPOSITORY              TAG                 IMAGE ID            CREATED             SIZE
+nautilus/node-web-app   latest              04c4cfbaf90b        8 seconds ago       149MB
+node                    21-alpine           336ee465c313        2 weeks ago         142MB
+```
+
+Run the container and verify:
+```bash
+$ docker run -d -p 8099:3001 --name nodeapp_nautilus nautilus/node-web-app
+$ docker ps
+CONTAINER ID        IMAGE                   COMMAND                  CREATED              STATUS              PORTS                    NAMES
+4fbe013c90d7        nautilus/node-web-app   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:8099->3001/tcp   nodeapp_nautilus
+$ curl http://localhost:8099
+Welcome to xFusionCorp Industries!
+```
