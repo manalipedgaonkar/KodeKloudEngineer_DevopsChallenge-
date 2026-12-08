@@ -58,7 +58,7 @@ Start the container and verify.
 
 
 ```bash
-docker-compose up -d
+[root@stapp01 docker]# docker compose up -d
  
 ```
 
