@@ -1,0 +1,23 @@
+## 3.3 Docker Ports Mapping
+
+The Nautilus DevOps team is planning to host an application on a nginx-based container. There are number of tickets already been created for similar tasks. One of the tickets has been assigned to set up a nginx container on `Application Server 1` in `Stratos Datacenter`. Please perform the task as per details mentioned below:
+1. Pull `nginx:alpine` docker image on `Application Server 1`.
+2. Create a container named `official` using the image you pulled.
+3. Map host port `5000` to container port `80`. Please keep the container in running state.
+
+---
+
+Pull down required NGINX image:
+```bash
+$ docker pull nginx:alpine
+```
+
+Run the container and verify:
+```bash
+$ docker run -d -p 5000:80 --name official nginx:alpine
+ebf2b5390f7dc68b44bbd090d8232fd58b4b6561ec579815ce4c47b68d8e07a0
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                  NAMES
+ebf2b5390f7d        nginx:alpine        "/docker-entrypoint.…"   8 seconds ago       Up 5 seconds        0.0.0.0:5000->80/tcp   official
+```
+✅
